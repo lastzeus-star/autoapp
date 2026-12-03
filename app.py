@@ -144,8 +144,14 @@ for idx, (label, value, unit) in enumerate(kpi_specs):
 status_cols = st.columns(2)
 attainment_state = "정상" if total["달성률(%)"] >= attainment_target else "주의"
 defect_state = "정상" if total["불량률(%)"] <= defect_limit else "기준 초과"
-status_cols[0].success(f"달성률 상태: {attainment_state} (목표 {attainment_target:.1f}%)") if attainment_state == "정상" else status_cols[0].warning(f"달성률 상태: {attainment_state} (목표 {attainment_target:.1f}%)")
-status_cols[1].success(f"불량률 상태: {defect_state} (허용 {defect_limit:.2f}%)") if defect_state == "정상" else status_cols[1].error(f"불량률 상태: {defect_state} (허용 {defect_limit:.2f}%)")
+if attainment_state == "정상":
+    status_cols[0].success(f"달성률 상태: {attainment_state} (목표 {attainment_target:.1f}%)")
+else:
+    status_cols[0].warning(f"달성률 상태: {attainment_state} (목표 {attainment_target:.1f}%)")
+if defect_state == "정상":
+    status_cols[1].success(f"불량률 상태: {defect_state} (허용 {defect_limit:.2f}%)")
+else:
+    status_cols[1].error(f"불량률 상태: {defect_state} (허용 {defect_limit:.2f}%)")
 
 st.markdown("### 인터랙티브 분석")
 dates = analysis["dates"]
